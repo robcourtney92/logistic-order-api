@@ -18,7 +18,7 @@ public class ClientServiceTests {
 
     private ClientServiceImpl service;
     private final ClientRepository repository = Mockito.mock(ClientRepository.class);
-    private final Client templateClient = new Client(1L, "Vinicius", "vinicius@gmail.com");
+    private final Client templateClient = new Client(1L, "Vinicius", "vinicius@gmail.com", "123456789", "Main Street", "Springfield", "IL", "42", "62704");
 
     @BeforeEach
     void setUp() {
@@ -38,7 +38,7 @@ public class ClientServiceTests {
     @DisplayName("Should return valid client dto when id is valid")
     void shouldReturnValidClientWhenIdIsValid() {
         var actual = service.findById(1L);
-        var expected = new ClientResponseDTO(new Client(1L, "Vinicius", "vinicius@gmail.com"));
+        var expected = new ClientResponseDTO(new Client(1L, "Vinicius", "vinicius@gmail.com", "123456789", "Main Street", "Springfield", "IL", "42", "62704"));
         assertClientsAreEqual(actual, expected);
     }
 
